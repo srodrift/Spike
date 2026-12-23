@@ -95,6 +95,11 @@ export function CurveChart({
       borderDash: [7, 5],
     });
   }
+  // The chart is drawn on a canvas, so screen readers need this text version.
+  const levelName = (level: Level) => (level === 'Medium' ? 'moderate' : level.toLowerCase());
+  const description = `Illustrative blood sugar curve for the 2 hours after eating. Your meal: ${levelName(original)} rise.${
+    adjusted ? ` With suggestion: ${levelName(adjusted)} rise, shown as a dashed line.` : ''
+  } Not a measurement.`;
   return (
     <div>
       <p className="text-xs text-muted-foreground mb-2" data-testid="text-chart-caption">
@@ -102,6 +107,7 @@ export function CurveChart({
       </p>
       <div className="h-56 w-full" data-testid="chart-curve">
         <Line
+          aria-label={description}
           data={{ datasets }}
           plugins={[bandsPlugin]}
           options={{
